@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gandhara+Suls+Regular&family=Nafees+Web+Naskh&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="container">
+    <h1>فہرستِ عزائم  </h1>
+
+
+    <p id="tagline">اپنے مقصد کی طرف اٹھایا گیا ہر قدم، زندگی کو معنی دیتا ہے اور مکمل بناتا ہے  </p>
+
+    <input type="text" id="inputspace" placeholder="اپنے ارادے کو لفظ دیں...">
+    <button id="addbtn">شامل کریں</button>
+
+    <ul id="todolist">
+   
+        
+    </ul>
+
+</div>
+<div id="footer">
+    <p id="remaining-tasks"></p>
+</div>
+<script src="todolocal.js"></script>
+<script>
+    function updateFooter() {
+        const remainingTasks = tasks.filter(task => !task.completed).length;
+        const footer = document.getElementById("remaining-tasks");
+        if (remainingTasks > 0) {
+            footer.innerHTML = `${remainingTasks} کام باقی ہیں۔<br>محبت سے پورا کیا گیا کام ہی زندگی کو فراواں اور مکمل بناتا ہے۔`;
+        } else {
+            footer.innerHTML = "محبت سے پورا کیا گیا کام ہی زندگی کو فراواں اور مکمل بناتا ہے۔";
+        }
+    }
+    renderTasks = (function(originalRenderTasks) {
+        return function() {
+            originalRenderTasks();
+            updateFooter();
+        };
+    })(renderTasks);
+    updateFooter();
+</script>
+</body>
+</html>
